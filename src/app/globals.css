@@ -98,6 +98,14 @@
   background-size: 128px;
 }
 
+html.bw {
+  --color-signal: #b9b8b3;
+}
+
+html.bw [data-project-visual] {
+  filter: grayscale(1);
+}
+
 @keyframes marquee {
   to { transform: translateX(-50%); }
 }

@@ -70,7 +70,7 @@ export default function Work() {
                 </div>
                 <div className="hidden items-center justify-between gap-4 border-t border-line pt-5 text-xs tracking-[0.14em] uppercase md:flex">
                   <span className="hidden text-paper/60 sm:inline">
-                    {p.year} — {p.role}
+                    {p.year} — {p.meta[0]}
                   </span>
                   <span className="flex items-center gap-2 whitespace-nowrap">
                     Case study

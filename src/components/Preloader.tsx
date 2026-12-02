@@ -39,7 +39,7 @@ export default function Preloader() {
       const shown = { v: 0 }
       const render = () => {
         if (counter.current) counter.current.textContent = pad(shown.v)
-        if (bar.current) bar.current.style.transform = `scaleX(${shown.v / 100})`
+        if (bar.current) bar.current.style.clipPath = `inset(0 ${100 - shown.v}% 0 0)`
       }
       const unsubscribe = onFrameProgress((p) => {
         if (frames.current) frames.current.textContent = `${pad(p * KEY_FRAME_COUNT)}/${pad(KEY_FRAME_COUNT)}`
@@ -94,7 +94,7 @@ export default function Preloader() {
       style={{ clipPath: 'inset(0 0 0% 0)' }}
     >
       <div className="flex justify-between">
-        <span className="line-mask block"><span data-out className="font-pixel block text-sm">AMIN KAIBOV — PORTFOLIO</span></span>
+        <span className="line-mask block"><span data-out className="font-pixel block text-sm">AMIN KAIBOV / ACQUIRING SIGNAL</span></span>
         <span className="line-mask block"><span data-out className="font-pixel block text-sm">©2026</span></span>
       </div>
 
@@ -111,8 +111,12 @@ export default function Preloader() {
             </span>
           </span>
         </div>
-        <div className="mt-6 h-px w-full bg-line">
-          <div ref={bar} className="h-px w-full origin-left scale-x-0 bg-paper" />
+        <div className="relative mt-6 h-3 text-line [background:repeating-linear-gradient(90deg,currentColor_0_1px,transparent_1px_8px)]">
+          <div
+            ref={bar}
+            className="absolute inset-0 text-paper [background:repeating-linear-gradient(90deg,currentColor_0_1px,transparent_1px_8px)]"
+            style={{ clipPath: 'inset(0 100% 0 0)' }}
+          />
         </div>
       </div>
     </div>

@@ -5,6 +5,7 @@ import { connection } from 'next/server'
 import Cursor from '@/components/Cursor'
 import Nav from '@/components/Nav'
 import SmoothScroll from '@/components/SmoothScroll'
+import SystemBar from '@/components/SystemBar'
 import { SITE_URL } from '@/content'
 import './globals.css'
 
@@ -44,6 +45,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <SmoothScroll />
         <Nav />
         {children}
+        <SystemBar />
         <Cursor />
       </body>
     </html>

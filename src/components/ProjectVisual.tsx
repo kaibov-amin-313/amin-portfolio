@@ -13,7 +13,7 @@ const ROUTES = [
 function SuborbitalVisual() {
   const main = ROUTES.find((r) => r.main)!
   return (
-    <div className="relative size-full overflow-hidden bg-[#08090b] text-paper">
+    <div data-project-visual className="relative size-full overflow-hidden bg-[#08090b] text-paper">
       <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" overflow="visible" className="absolute inset-0 size-full" aria-hidden>
         <defs>
           <linearGradient id="earth" gradientUnits="userSpaceOnUse" x1="0" y1="400" x2="0" y2="620">
@@ -54,7 +54,7 @@ function SuborbitalVisual() {
       </svg>
       <div className="font-pixel pointer-events-none absolute inset-x-4 top-4 flex justify-between text-sm text-paper/70">
         <span>ALMATY → 15 CITIES</span>
-        <span>16–43 MIN</span>
+        <span>NOT TO SCALE</span>
       </div>
     </div>
   )
@@ -64,21 +64,21 @@ export default function ProjectVisual({ slug }: { slug: string }) {
   if (slug === 'almaty-suborbital') return <SuborbitalVisual />
   if (slug === 'aua') {
     return (
-      <div className="relative size-full bg-[#0b0b0a]">
+      <div data-project-visual className="relative size-full bg-[#0b0b0a]">
         <AuaField />
         <div className="font-pixel pointer-events-none absolute inset-x-4 bottom-4 flex justify-between text-sm text-paper/70">
           <span>AQI FIELD — ALMATY</span>
-          <span>IDW · LIVE</span>
+          <span>ILLUSTRATION · NOT LIVE DATA</span>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="relative flex size-full flex-col justify-between overflow-hidden bg-[#14120f] p-6 text-[#e9e1d3]">
+    <div data-project-visual className="relative flex size-full flex-col justify-between overflow-hidden bg-[#14120f] p-6 text-[#e9e1d3]">
       <div className="font-pixel flex justify-between text-sm text-[#e9e1d3]/60">
         <span>PRIVATE COLLECTION</span>
-        <span>BY APPOINTMENT</span>
+        <span>BASHIR&amp;CO</span>
       </div>
       <p className="display text-center text-[clamp(3rem,9vw,9rem)] leading-[0.8] tracking-[-0.07em]">
         Bashir

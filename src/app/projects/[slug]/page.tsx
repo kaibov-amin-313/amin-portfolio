@@ -46,9 +46,9 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
             <dl className="grid grid-cols-2 gap-6 py-8 md:grid-cols-4">
               {[
                 ['Year', p.year],
-                ['Role', p.role],
                 ['Field', p.meta.join(' · ')],
-                p.team ? ['Team', p.team] : ['Recognition', p.award ?? '—'],
+                ...(p.team ? [['Team', p.team]] : []),
+                ...(p.award ? [['Recognition', p.award]] : []),
               ].map(([k, v]) => (
                 <div key={k} data-reveal="fade">
                   <dt className="label">{k}</dt>
