@@ -1,4 +1,5 @@
 import AuaField from './AuaField'
+import VolcanoField from './VolcanoField'
 
 // Ballistic arcs from Almaty over an Earth of radius 1500 (centre 400,1900) in SVG units;
 // heights are exaggerated, flight times are the model's results.
@@ -13,7 +14,7 @@ const ROUTES = [
 function SuborbitalVisual() {
   const main = ROUTES.find((r) => r.main)!
   return (
-    <div className="relative size-full overflow-hidden bg-[#08090b] text-paper">
+    <div data-project-visual className="relative size-full overflow-hidden bg-[#08090b] text-paper">
       <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" overflow="visible" className="absolute inset-0 size-full" aria-hidden>
         <defs>
           <linearGradient id="earth" gradientUnits="userSpaceOnUse" x1="0" y1="400" x2="0" y2="620">
@@ -54,31 +55,79 @@ function SuborbitalVisual() {
       </svg>
       <div className="font-pixel pointer-events-none absolute inset-x-4 top-4 flex justify-between text-sm text-paper/70">
         <span>ALMATY → 15 CITIES</span>
-        <span>16–43 MIN</span>
+        <span>NOT TO SCALE</span>
+      </div>
+    </div>
+  )
+}
+
+// The event schedule from the hackathon's rules, 20–25 December 2026.
+const SCHEDULE = [
+  { day: '20', label: 'BRIEF 10:00' },
+  { day: '22', label: 'CHECKPOINT' },
+  { day: '24', label: 'DEADLINE 12:00' },
+  { day: '25', label: 'FINAL', main: true },
+]
+
+function HackathonVisual() {
+  return (
+    <div data-project-visual className="relative flex size-full flex-col justify-between overflow-hidden bg-[#0018ab] p-6 text-[#e6e6e6]">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-20 [background-image:linear-gradient(#e6e6e6_1px,transparent_1px),linear-gradient(90deg,#e6e6e6_1px,transparent_1px)] [background-size:32px_32px]"
+      />
+      <div className="font-pixel relative flex justify-between text-sm text-[#e6e6e6]/70">
+        <span>LYCEUM 166 · ALMATY</span>
+        <span>GRADES 7–11</span>
+      </div>
+      <p className="font-pixel relative text-center text-[clamp(4rem,14vw,13rem)] leading-[0.8]">
+        Ly<span className="text-[#ffd93b] motion-safe:animate-[blink_1.1s_steps(1)_infinite]">_</span>
+      </p>
+      <ol className="font-pixel relative grid grid-cols-4 border-t border-[#e6e6e6]/30 pt-3 text-sm">
+        {SCHEDULE.map((s) => (
+          <li key={s.day} className={s.main ? 'text-[#ffd93b]' : 'text-[#e6e6e6]/75'}>
+            <span className="block text-2xl leading-none">{s.day}.12</span>
+            <span className="mt-1 block">{s.label}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
+function CascadeVisual() {
+  return (
+    <div data-project-visual className="relative size-full bg-[radial-gradient(70%_60%_at_50%_62%,#1a0d0b_0%,#08090b_70%)]">
+      <VolcanoField />
+      <div className="font-pixel pointer-events-none absolute inset-x-4 top-4 flex justify-between text-sm text-paper/70">
+        <span>MERAPI · 2910 M</span>
+        <span>ILLUSTRATION · SIMULATED</span>
       </div>
     </div>
   )
 }
 
 export default function ProjectVisual({ slug }: { slug: string }) {
+  if (slug === 'cascade') return <CascadeVisual />
   if (slug === 'almaty-suborbital') return <SuborbitalVisual />
+  if (slug === 'lyhackathon') return <HackathonVisual />
   if (slug === 'aua') {
     return (
-      <div className="relative size-full bg-[#0b0b0a]">
+      <div data-project-visual className="relative size-full bg-[#0b0b0a]">
         <AuaField />
         <div className="font-pixel pointer-events-none absolute inset-x-4 bottom-4 flex justify-between text-sm text-paper/70">
           <span>AQI FIELD — ALMATY</span>
-          <span>IDW · LIVE</span>
+          <span>ILLUSTRATION · NOT LIVE DATA</span>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="relative flex size-full flex-col justify-between overflow-hidden bg-[#14120f] p-6 text-[#e9e1d3]">
+    <div data-project-visual className="relative flex size-full flex-col justify-between overflow-hidden bg-[#14120f] p-6 text-[#e9e1d3]">
       <div className="font-pixel flex justify-between text-sm text-[#e9e1d3]/60">
         <span>PRIVATE COLLECTION</span>
-        <span>BY APPOINTMENT</span>
+        <span>BASHIR&amp;CO</span>
       </div>
       <p className="display text-center text-[clamp(3rem,9vw,9rem)] leading-[0.8] tracking-[-0.07em]">
         Bashir

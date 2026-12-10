@@ -66,6 +66,10 @@ export default function Nav() {
 
   return (
     <>
+      <div
+        aria-hidden
+        className={`pointer-events-none fixed inset-x-0 top-0 z-[35] h-24 bg-gradient-to-b from-35% to-transparent ${onLight ? 'from-paper' : 'from-ink'}`}
+      />
       <header className={`gutter fixed inset-x-0 top-0 z-50 flex items-center justify-between py-5 transition-colors duration-500 ${open || onLight ? 'text-ink' : 'text-paper'}`}>
         <Link href="/" aria-label="Amin Kaibov — home" className="flex items-center gap-3" onClick={(e) => pathname === '/' && go(e, '#top')}>
           <Logo size={22} />
@@ -111,7 +115,7 @@ export default function Nav() {
         id="mobile-menu"
         ref={menuRef}
         inert={!open}
-        className="gutter fixed inset-0 z-40 hidden flex-col justify-end bg-paper pb-10 text-ink md:hidden"
+        className="gutter fixed inset-0 z-40 hidden flex-col justify-end bg-paper pb-18 text-ink md:hidden"
         style={{ clipPath: 'inset(0 0 100% 0)' }}
       >
         <nav aria-label="Mobile">

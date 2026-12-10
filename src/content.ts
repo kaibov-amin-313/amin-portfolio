@@ -26,7 +26,7 @@ export const STACK = [...SKILLS, 'Git', 'Vercel', 'Prisma', 'Neon']
 export const HERO_CHAPTERS = [
   { index: '01', title: 'Design', body: 'Interfaces where typography, spacing and motion do the work.' },
   { index: '02', title: 'Engineering', body: 'Full-stack systems — from ESP8266 sensors to the pixel.' },
-  { index: '03', title: 'Security', body: 'Every packet is untrusted until it proves otherwise.' },
+  { index: '03', title: 'Security', body: 'Nothing is trusted until it proves otherwise.' },
 ]
 
 export type Project = {
@@ -41,11 +41,14 @@ export type Project = {
   links: { label: string; href: string }[]
   meta: string[]
   year: string
-  role: string
   award?: string
   team?: string
   review?: Review
+  /** Real screenshots of the product, shown on the case page. */
+  screens?: Screen[]
 }
+
+export type Screen = { src: string; alt: string; caption: string; width: number; height: number; frame: 'phone' | 'wide' }
 
 export type Review = {
   id: string
@@ -83,8 +86,8 @@ export const PROJECTS: Project[] = [
     ],
     meta: ['Smart City', 'GreenTech', 'B2G'],
     year: '2026',
-    role: 'Full-stack, hardware, ML',
     award: 'TechVision Hackathon 2026 — 1st place',
+    team: 'Team Chilli Express',
     review: {
       id: 'aua-review-2026',
       topic: 'Air blind zones: a hyperlocal sensor network and mathematical modelling — AUA',
@@ -112,8 +115,40 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    slug: 'almaty-suborbital',
+    slug: 'cascade',
     index: '02',
+    name: 'CASCADE',
+    pixelWord: 'ASH',
+    tagline: 'Early warning for volcanic eruptions, ash and lahars',
+    description:
+      'A prototype for the Early Warning brief of Almaty International Hackathon 2026, a 24-hour competition, focused on Merapi in Indonesia. Space finds where it is dangerous, ground stations confirm how dangerous, and the phone tells people what to do. Five parts: a server, a mobile app, a dispatcher dashboard, gas-station firmware and the LEDs of a physical model.',
+    points: [
+      'Ground signal: a rolling 60-second correlation between gas pairs (CO₂–SO₂, H₂–SO₂) — when one gas moves and its pair does not, the link is breaking — plus the CO₂/SO₂ ratio against each station’s own background; the flag needs at least two stations',
+      'Space signal: SO₂ within 50 km above twice the background; the map shows the real NASA GIBS OMPS SO₂ layer, decoded from tiles into Dobson units and recoloured',
+      'Levels on the aviation colour code: one flag is yellow, ground plus space is orange; red is only proposed by the server and must be confirmed by a human dispatcher',
+      'Lahar risk from three conditions, a 48-hour dangerous-rain window from weather data, and hand-mapped river valleys',
+      'One TypeScript engine runs on the server and inside the app, so the app keeps working offline — the live demo runs the whole system in the browser; Android and iOS builds via Capacitor with native alerts, vibration and GPS; RU / EN / ID',
+      'Stated limits: the probability model is logistic with hand-set weights and is not trained, no metrics are shown with fewer than 10 test events, station and satellite data in the demo are simulated, the ESP32 station firmware has not yet run on hardware',
+    ],
+    stack: ['React', 'TypeScript', 'Node.js', 'Leaflet', 'Three.js', 'Capacitor', 'Web Push', 'ESP32'],
+    links: [
+      { label: 'Live demo', href: 'https://cascade-early-warning.vercel.app' },
+      { label: 'Android APK', href: 'https://cascade-early-warning.vercel.app/CASCADE.apk' },
+    ],
+    meta: ['Early warning', 'Geohazards', 'IoT'],
+    year: '2026',
+    award: 'Almaty International Hackathon 2026 — 3rd place',
+    screens: [
+      { src: '/projects/cascade/stage.webp', alt: 'CASCADE web demo: pitch, phone app and demo console side by side', caption: 'The live demo as the jury saw it: pitch, phone, demo console with the 2:20 scenario', width: 2000, height: 1250, frame: 'wide' },
+      { src: '/projects/cascade/calm.webp', alt: 'CASCADE app, status screen at the green level', caption: 'Status — calm: gases move together, satellite normal', width: 804, height: 1720, frame: 'phone' },
+      { src: '/projects/cascade/alert.webp', alt: 'CASCADE alert screen at the red level with evacuation route', caption: 'Red, after the dispatcher confirmed: what, when, how reliable, what to do', width: 804, height: 1720, frame: 'phone' },
+      { src: '/projects/cascade/volcano.webp', alt: 'CASCADE volcano card for Merapi with 3D relief and gas readings', caption: 'Volcano card: 3D relief, GCI, CO₂/SO₂, satellite SO₂', width: 804, height: 1720, frame: 'phone' },
+      { src: '/projects/cascade/dashboard.webp', alt: 'CASCADE dispatcher dashboard with stations map, GCI chart and alert log', caption: 'Dispatcher dashboard (Russian UI): station network, GCI, alert log, aviation notice', width: 2000, height: 1250, frame: 'wide' },
+    ],
+  },
+  {
+    slug: 'almaty-suborbital',
+    index: '03',
     name: 'ALMATY HUB',
     pixelWord: 'ORBIT',
     tagline: 'Can Almaty become a hub for suborbital passenger flights?',
@@ -121,38 +156,57 @@ export const PROJECTS: Project[] = [
       'A research project with its own physics model: Starship-class point-to-point flights from Almaty to 15 world cities, compared with a Boeing 777 on time, g-load, energy, emissions and cost — ending in an honest verdict on whether Almaty can be the hub.',
     points: [
       'Own trajectory model in Python — numerical integration in polar coordinates, US Standard Atmosphere 1976, variable mass, Earth-rotation correction',
-      '15 cities × 3 cabins (100 / 400 / 1,000 seats): burnout speed and altitude solved per city to land on target without exceeding the g-limit',
+      '15 cities × 3 cabins (100 / 400 / 1,000 seats): burnout speed and altitude solved per city to land on target; only the shortest route, Delhi, exceeds 4 g',
       'New York in 35 minutes instead of 12.5 hours — 21.7× faster; every city within 16–43 minutes, ascent capped at 3 g',
       "Validated twice: against Kepler's analytical solution and SpaceX's announced New York–Shanghai flight — 38.8 vs 39 min, under 1% off",
-      'Found and fixed a range bug that left New York 1,256 km short; all 15 routes recomputed and every conclusion re-checked',
-      'The costs, stated up front: ~47× the energy per passenger of a 777 and 38 t of CO₂ per seat; Almaty ranks last of six candidate hubs but holds the long-haul niche',
+      'Found and fixed a range bug that left New York 1,256 km short; all 15 routes were recomputed',
+      'The costs, stated up front: on the 100-seat New York flight, ~47× the energy per passenger of a 777 and 38 t of CO₂ per seat; Almaty ranks last of six candidate hubs but holds the long-haul niche',
     ],
     stack: ['Python', 'NumPy', 'SciPy', 'Next.js', 'TypeScript', 'Three.js', 'GSAP'],
     links: [{ label: 'Live site', href: 'https://almaty-suborbital-hub.vercel.app' }],
     meta: ['Aerospace', 'Research', 'Data viz'],
     year: '2026',
-    role: 'Co-author — model, analysis, site',
     team: 'With Georgy Lakhonin · Lyceum No. 166 · supervisor A. V. Berkman',
   },
   {
     slug: 'bashir-co',
-    index: '03',
+    index: '04',
     name: 'BASHIR&CO',
     pixelWord: 'LUXURY',
     tagline: 'Cinematic website for a private luxury sourcing house',
     description:
-      'A six-page cinematic SPA for a luxury sourcing brand in the Kazakh market — designed as a digital gallery rather than a storefront. Typography, spacing and motion carry the design.',
+      'A cinematic site for a luxury sourcing brand in the Kazakh market — designed as a digital gallery rather than a storefront. Typography, spacing and motion carry the design.',
     points: [
       'Six cinematic pages with GSAP scroll choreography and smooth scrolling',
       'Filterable catalog presented as a private collection',
       'Inquiry / contact flow for high-touch clients',
       'Editorial art direction — quality through restraint',
     ],
-    stack: ['React', 'TypeScript', 'Tailwind', 'GSAP', 'ScrollTrigger'],
+    stack: ['Next.js', 'React', 'TypeScript', 'GSAP', 'Lenis'],
     links: [{ label: 'Live site', href: 'https://bashir-co.vercel.app' }],
     meta: ['Luxury', 'Editorial', 'Motion'],
     year: '2026',
-    role: 'Design, front-end, motion',
+  },
+  {
+    slug: 'lyhackathon',
+    index: '05',
+    name: 'LYHACKATHON',
+    pixelWord: 'LY_',
+    tagline: 'A school hackathon I initiated and run, with its own registration system',
+    description:
+      'LyHackathon is the hackathon of Lyceum No. 166 in Almaty for students in grades 7–11: teams of 2–4 get one brief, build a working prototype in four days and defend it before a jury. I initiated and coordinate it, and built the site where teams register and organisers manage applications.',
+    points: [
+      'Four days, 20–25 December 2026: brief at 10:00 on the 20th, repository checkpoint, deadline, 8 finalists, an 8-minute final pitch',
+      'Registration flow: form → serverless API → Postgres (Neon), copied to a Google Sheet in the background; failed copies are retried by the next application, a button in the admin panel and a daily cron',
+      'Organiser panel: teams, search, CSV export, sheet-sync status, deletion — behind a signed 12-hour session (HMAC) with a pause after 10 wrong passwords',
+      'The data belongs to minors, so it is treated that way: parental consent required, parameterised SQL, escaped output, formula-injection guard in CSV, 10 KB body limit, rate limit per address, strict CSP, admin pages noindex and no-store',
+      'Bilingual site (RU / EN) with a WebGL2 voxel logo, GSAP scroll choreography and Lottie on mobile',
+    ],
+    stack: ['React', 'Vite', 'Node.js', 'Vercel Functions', 'PostgreSQL', 'Neon', 'Google Apps Script', 'WebGL2', 'GSAP'],
+    links: [{ label: 'Live site', href: 'https://lyhackathon.vercel.app' }],
+    meta: ['Organising', 'Education', 'Full-stack'],
+    year: '2026',
+    team: 'Initiator and coordinator · co-organised with Georgy Lakhonin · Lyceum No. 166',
   },
 ]
 
@@ -193,6 +247,13 @@ export const AWARDS: Award[] = [
     detail:
       'V School-Student Scientific & Technical Conference "Artificial Intelligence – Physics – Mathematics – Chemistry – Technics and Technology," organized by Teniz. With Osman Malsagov. Almaty.',
     date: '11.03.2026',
+  },
+  {
+    id: 'aih-2026',
+    rank: '3rd',
+    title: 'Almaty International Hackathon 2026',
+    detail: 'Technology & Science track. 24-hour startup competition, Almaty International School, 5–6 December 2026. Project: CASCADE.',
+    date: '06.12.2026',
   },
   {
     id: 'robotics-for-good-2025',
@@ -268,10 +329,12 @@ export type PathStep = {
   org: string
   detail: string
   hours?: string
+  /** The year is from memory: the diploma carries no date. */
+  approx?: boolean
 }
 
 /** Learning path, oldest first. Milestones point at things shown elsewhere on the site. */
-export const PATH: { year: string; steps: PathStep[] }[] = [
+export const PATH: { year: string; approx?: boolean; steps: PathStep[] }[] = [
   {
     year: '2019',
     steps: [
@@ -279,7 +342,7 @@ export const PATH: { year: string; steps: PathStep[] }[] = [
         kind: 'Course',
         title: 'Data Master — Mars Station project',
         org: 'Algoritmika',
-        detail: 'First program that answered back: a chatbot for a mission to Mars.',
+        detail: 'Programmed a chatbot as part of the Mars Station project.',
       },
     ],
   },
@@ -297,6 +360,7 @@ export const PATH: { year: string; steps: PathStep[] }[] = [
   },
   {
     year: '2022',
+    approx: true,
     steps: [
       {
         kind: 'Course',
@@ -313,6 +377,7 @@ export const PATH: { year: string; steps: PathStep[] }[] = [
       {
         kind: 'Course',
         title: 'Python Pro',
+        approx: true,
         org: 'Algoritmika',
         detail: 'Classes and inheritance, PyGame and PyQt5 desktop apps; wrote my own text-encryption program and a class-based database.',
         hours: '64 ac. h',
@@ -390,6 +455,18 @@ export const PATH: { year: string; steps: PathStep[] }[] = [
         org: 'Nazarbayev University, Astana',
         detail: 'Hyperlocal air-quality platform with its own sensor station; later reviewed and recommended for defence.',
       },
+      {
+        kind: 'Milestone',
+        title: 'LyHackathon — organising my school’s hackathon',
+        org: 'Lyceum No. 166, Almaty',
+        detail: 'Initiated and coordinate a four-day hackathon for grades 7–11, and built its registration system.',
+      },
+      {
+        kind: 'Hackathon',
+        title: 'Almaty International Hackathon 2026 — 3rd place',
+        org: 'Almaty International School',
+        detail: 'Technology & Science track, a 24-hour startup competition. Project: CASCADE, volcanic early warning.',
+      },
     ],
   },
 ]
@@ -430,11 +507,11 @@ export type SecurityGroup = { title: string; intro: string; points: string[] }
 export const SECURITY: SecurityGroup[] = [
   {
     title: 'In AUA (backend)',
-    intro: 'The sensor network accepts data from physical devices over the internet, so every packet is treated as untrusted.',
+    intro: 'The HTTP ingest endpoint accepts readings from devices over the internet, so every request is treated as untrusted.',
     points: [
-      'Each sensor packet is signed with HMAC-SHA256 using a per-device secret; the server verifies it in constant time (timingSafeEqual) and rejects malformed signatures before comparing',
+      'HTTP ingest requires an HMAC-SHA256 signature made with a per-device secret; the server rejects malformed signatures first, then compares in constant time (timingSafeEqual)',
       'Admin endpoints (calibration, mock controls) require a bearer token and fail closed — if the token is not configured, access is denied, never opened',
-      'Rate limiting (120 requests / minute per IP) and a CORS allow-list',
+      'Rate limiting on the public API (120 requests / minute per IP; signed ingest is exempt) and a CORS allow-list',
       'JSON-schema validation on API routes and parameterized SQL (prepared statements) only',
       'Secrets live only in environment variables and are excluded from git',
     ],
@@ -456,13 +533,16 @@ export const SECURITY: SecurityGroup[] = [
   },
 ]
 
-export const HMAC_SNIPPET = `// Verify a sensor packet before trusting a single byte of it
-const given = Buffer.from(req.headers['x-signature'] ?? '', 'hex')
-const expected = createHmac('sha256', deviceSecret(id))
-  .update(rawBody)
-  .digest()
+/** Verbatim from backend/src/auth/hmac.ts in the AUA repository. */
+export const HMAC_SNIPPET = `const HEX64 = /^[0-9a-f]{64}$/i;
 
-if (given.length !== expected.length) return reply.code(401).send()
-if (!timingSafeEqual(given, expected)) return reply.code(401).send()
-
-await ingest(id, JSON.parse(rawBody))`
+export function verify(deviceId: string, body: string, signatureHex: string): boolean {
+  const secret = secrets.get(deviceId);
+  if (!secret) return false;
+  if (!HEX64.test(signatureHex)) return false;
+  const expected = sign(secret, body);
+  const a = Buffer.from(expected, 'hex');
+  const b = Buffer.from(signatureHex, 'hex');
+  if (a.length !== b.length) return false;
+  return timingSafeEqual(a, b);
+}`

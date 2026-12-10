@@ -3,4 +3,14 @@ export type AwardDoc =
   | { src: string; kind: 'pdf' }
   | { src: string; kind: 'image'; width: number; height: number }
   | { src: string; pdf: string; kind: 'scan'; width: number; height: number }
-export const AWARD_DOCS: Record<string, AwardDoc[]> = {}
+export const AWARD_DOCS: Record<string, AwardDoc[]> = {
+  "aih-2026": [
+    {
+      "src": "/certificates/aih-2026.webp",
+      "pdf": "/certificates/aih-2026.pdf",
+      "kind": "scan",
+      "width": 1800,
+      "height": 1097
+    }
+  ]
+}

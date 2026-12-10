@@ -2,7 +2,7 @@ import { Fragment } from 'react'
 import { HMAC_SNIPPET, SECURITY } from '@/content'
 import SectionHead from '../SectionHead'
 
-const TOKEN = /(\/\/.*$|'[^']*'|\b(?:const|if|return|await)\b|\b(?:createHmac|timingSafeEqual)\b)/g
+const TOKEN = /(\/\/.*$|'[^']*'|\b(?:const|if|return|export|function)\b|\b(?:timingSafeEqual)\b)/g
 
 function highlight(line: string) {
   return line.split(TOKEN).map((part, i) => {
@@ -11,9 +11,9 @@ function highlight(line: string) {
       ? 'text-paper/35 italic'
       : part.startsWith("'")
         ? 'text-[#c9d6a3]'
-        : /^(const|if|return|await)$/.test(part)
+        : /^(const|if|return|export|function)$/.test(part)
           ? 'text-signal'
-          : /^(createHmac|timingSafeEqual)$/.test(part)
+          : /^timingSafeEqual$/.test(part)
             ? 'text-paper underline decoration-signal/60 underline-offset-4'
             : undefined
     return cls ? (
@@ -49,14 +49,14 @@ export default function Security() {
         <div className="md:col-span-7">
           <figure data-reveal="fade" className="overflow-hidden rounded-xl border border-line bg-[#0b0b0a]">
             <figcaption className="flex items-center justify-between border-b border-line px-5 py-3">
-              <span className="font-pixel text-sm text-paper/60">aua/server/ingest.ts — simplified</span>
+              <span className="font-pixel text-sm text-paper/60">AUA — backend/src/auth/hmac.ts</span>
               <span className="flex gap-1.5" aria-hidden>
                 <span className="size-2 rounded-full bg-paper/20" />
                 <span className="size-2 rounded-full bg-paper/20" />
                 <span className="size-2 rounded-full bg-signal" />
               </span>
             </figcaption>
-            <pre className="overflow-x-auto p-4 text-[0.7rem] leading-[1.75] sm:p-5 sm:text-[0.8rem] md:text-sm">
+            <pre className="overflow-x-auto p-4 text-[0.7rem] leading-[1.75] sm:p-5 sm:text-[0.75rem]">
               <code>
                 {HMAC_SNIPPET.split('\n').map((line, i) => (
                   <span key={i} className="block">

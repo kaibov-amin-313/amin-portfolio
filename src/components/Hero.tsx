@@ -2,15 +2,21 @@
 
 import { useRef } from 'react'
 import { HERO_CHAPTERS } from '@/content'
+import { createScreen } from '@/lib/crt'
 import { FRAMES } from '@/lib/frames'
 import { getFrame, loadFrames } from '@/lib/frameStore'
 import { gsap, prefersReducedMotion, SplitText, useGSAP } from '@/lib/gsap'
 import { introDone } from '@/lib/intro'
+import { getSystem, setSystem, subscribeSystem } from '@/lib/system'
 
 const pad = (n: number) => String(n).padStart(3, '0')
 
 /** Where in the frame the face sits, so cover-cropping never cuts it off on narrow screens. */
 const FOCUS = { x: 0.5, y: 0.25 }
+
+const CRT_FRAME_MS = 1000 / 30
+/** This many late CRT frames in a row switch the effect off for the visit. */
+const SLOW_LIMIT = 45
 
 export default function Hero() {
   const section = useRef<HTMLElement>(null)
@@ -20,20 +26,32 @@ export default function Hero() {
   useGSAP(
     (_, contextSafe) => {
       const cvs = canvas.current!
-      const ctx = cvs.getContext('2d')!
+      const screen = createScreen(cvs, FOCUS)
+      const ctx = screen ? null : cvs.getContext('2d')
       const reduced = prefersReducedMotion()
       let current = 0
       let drawn: HTMLImageElement | null = null
+      let kick = 0
+
+      const paint = () => {
+        const { crt, bw } = getSystem()
+        screen?.render({ time: reduced ? 0 : (performance.now() / 1000) % 600, crt, bw, kick })
+      }
 
       const draw = (index: number, force = false) => {
         current = Math.max(0, Math.min(FRAMES.count - 1, Math.round(index)))
         const img = getFrame(current)
         if (!img || (!force && img === drawn)) return
         drawn = img
-        const s = Math.max(cvs.width / img.naturalWidth, cvs.height / img.naturalHeight)
-        const w = img.naturalWidth * s
-        const h = img.naturalHeight * s
-        ctx.drawImage(img, (cvs.width - w) * FOCUS.x, (cvs.height - h) * FOCUS.y, w, h)
+        if (screen) {
+          screen.setImage(img)
+          paint()
+        } else if (ctx) {
+          const s = Math.max(cvs.width / img.naturalWidth, cvs.height / img.naturalHeight)
+          const w = img.naturalWidth * s
+          const h = img.naturalHeight * s
+          ctx.drawImage(img, (cvs.width - w) * FOCUS.x, (cvs.height - h) * FOCUS.y, w, h)
+        }
         if (frameLabel.current) frameLabel.current.textContent = `${pad(current + 1)}/${pad(FRAMES.count)}`
       }
 
@@ -47,6 +65,9 @@ export default function Hero() {
         draw(current, true)
       }
       const onResize = contextSafe!(resize)
+      // A lost GPU context leaves the canvas black; hiding it shows the poster behind.
+      const onLost = () => void (cvs.style.visibility = 'hidden')
+      cvs.addEventListener('webglcontextlost', onLost)
       window.addEventListener('resize', onResize)
 
       const nameSplit = SplitText.create('[data-name]', { type: 'chars', mask: 'chars' })
@@ -71,7 +92,37 @@ export default function Hero() {
 
       loadFrames().then(contextSafe!(resize))
 
-      if (reduced) return () => window.removeEventListener('resize', onResize)
+      const unsubscribe = subscribeSystem(paint)
+      if (reduced) {
+        return () => {
+          window.removeEventListener('resize', onResize)
+          unsubscribe()
+        }
+      }
+
+      let raf = 0
+      let last = 0
+      let slow = 0
+      const loop = (t: number) => {
+        raf = requestAnimationFrame(loop)
+        if (!getSystem().crt || t - last < CRT_FRAME_MS - 4) return
+        const gap = t - last
+        last = t
+        // Gaps over a second are a hidden tab, not a slow machine.
+        slow = gap > CRT_FRAME_MS * 1.6 && gap < 1000 ? slow + 1 : 0
+        if (slow > SLOW_LIMIT) setSystem({ crt: false }, false)
+        kick *= 0.88
+        paint()
+      }
+      const io = new IntersectionObserver(([entry]) => {
+        cancelAnimationFrame(raf)
+        if (entry.isIntersecting && screen) {
+          last = performance.now()
+          slow = 0
+          raf = requestAnimationFrame(loop)
+        }
+      })
+      io.observe(section.current!)
 
       let alive = true
       introDone.then(
@@ -90,7 +141,15 @@ export default function Hero() {
       const playhead = { f: 0 }
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: section.current, start: 'top top', end: 'bottom bottom', scrub: true },
+        scrollTrigger: {
+          trigger: section.current,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: true,
+          onUpdate: (self) => {
+            kick = Math.max(kick, Math.min(1, Math.abs(self.getVelocity()) / 9000))
+          },
+        },
       })
 
       tl.to(playhead, { f: FRAMES.count - 1, duration: 8.6, onUpdate: () => draw(playhead.f) }, 0)
@@ -125,6 +184,10 @@ export default function Hero() {
 
       return () => {
         alive = false
+        cvs.removeEventListener('webglcontextlost', onLost)
+        cancelAnimationFrame(raf)
+        io.disconnect()
+        unsubscribe()
         window.removeEventListener('resize', onResize)
         window.removeEventListener('pointermove', onPointer)
       }
@@ -137,13 +200,12 @@ export default function Hero() {
       <div className="sticky top-0 h-svh overflow-hidden">
         <div data-stage-clip className="absolute inset-0 overflow-hidden will-change-transform">
           <div data-stage className="absolute inset-0">
-            <div data-parallax className="absolute -inset-6">
+            <div data-parallax className="absolute -inset-6" style={{ background: 'url(/hero-poster.jpg) center 25% / cover no-repeat' }}>
               <canvas
                 ref={canvas}
                 className="size-full"
                 role="img"
                 aria-label="Portrait of Amin Kaibov"
-                style={{ background: 'url(/hero-poster.jpg) center 25% / cover no-repeat' }}
               />
             </div>
           </div>
@@ -210,7 +272,7 @@ export default function Hero() {
         </h2>
 
         {/* Name */}
-        <h1 className="gutter absolute inset-x-0 bottom-16 flex flex-col gap-1 whitespace-nowrap md:bottom-14 md:flex-row md:items-end md:justify-between md:gap-4">
+        <h1 className="gutter absolute inset-x-0 bottom-24 flex flex-col gap-1 whitespace-nowrap md:bottom-22 md:flex-row md:items-end md:justify-between md:gap-4">
           <span data-name-left className="block">
             <span data-name className="display block text-[28vw] md:text-[16vw]">Amin</span>
           </span>
@@ -220,7 +282,7 @@ export default function Hero() {
         </h1>
 
         {/* HUD */}
-        <div data-hud className="gutter absolute inset-x-0 bottom-5 flex items-center gap-6 text-paper/70">
+        <div data-hud className="gutter absolute inset-x-0 bottom-13 flex items-center gap-6 text-paper/70">
           <span className="font-pixel text-sm">SCROLL</span>
           <div className="h-px flex-1 bg-line">
             <div data-hud-progress className="h-px w-full origin-left scale-x-0 bg-paper" />

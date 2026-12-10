@@ -60,7 +60,9 @@ export default function Work() {
                   </ul>
                 </div>
                 <div>
-                  <h3 className="display text-[12.5vw] transition-transform duration-700 ease-expo group-hover:translate-x-2 md:text-[10vw] lg:text-[5.6vw]">{p.name}</h3>
+                  <h3
+                    className={`display transition-transform duration-700 ease-expo group-hover:translate-x-2 ${p.name.length > 10 ? 'text-[10vw] md:text-[8.5vw] lg:text-[4.6vw]' : 'text-[12.5vw] md:text-[10vw] lg:text-[5.6vw]'}`}
+                  >{p.name}</h3>
                   <p className="mt-3 max-w-[34ch] text-sm leading-snug text-paper/80 md:mt-4 md:text-lg">{p.tagline}</p>
                   {p.award && (
                     <p className="font-pixel mt-5 hidden items-center gap-2 text-base text-signal md:inline-flex">
@@ -70,7 +72,7 @@ export default function Work() {
                 </div>
                 <div className="hidden items-center justify-between gap-4 border-t border-line pt-5 text-xs tracking-[0.14em] uppercase md:flex">
                   <span className="hidden text-paper/60 sm:inline">
-                    {p.year} — {p.role}
+                    {p.year} — {p.meta[0]}
                   </span>
                   <span className="flex items-center gap-2 whitespace-nowrap">
                     Case study

@@ -58,6 +58,7 @@ export default function Path() {
                     <p className={`font-pixel text-sm uppercase ${milestone ? 'text-signal' : 'text-paper/40'}`}>
                       {s.kind}
                       {s.hours && <span className="text-paper/40"> · {s.hours}</span>}
+                      {(s.approx || group.approx) && <span className="text-paper/40"> · year approx.</span>}
                     </p>
                     <h4 className="mt-2 text-xl leading-snug font-medium tracking-[-0.02em] md:text-2xl">{s.title}</h4>
                     <p className="mt-1 text-sm text-paper/50">{s.org}</p>
