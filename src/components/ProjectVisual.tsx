@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import AuaField from './AuaField'
 
 // Ballistic arcs from Almaty over an Earth of radius 1500 (centre 400,1900) in SVG units;
@@ -94,7 +95,28 @@ function HackathonVisual() {
   )
 }
 
+// Two real screens of the app: the calm status and the red alert after the dispatcher confirmed it.
+function CascadeVisual() {
+  return (
+    <div data-project-visual className="relative flex size-full items-center justify-center gap-[4%] overflow-hidden bg-[radial-gradient(ellipse_at_70%_30%,#3a0f18_0%,#0b0f17_60%)] px-[6%] py-[6%]">
+      {[
+        { src: '/projects/cascade/calm.webp', alt: 'CASCADE status screen at the green level', shift: 'translate-y-[4%]' },
+        { src: '/projects/cascade/alert.webp', alt: 'CASCADE alert screen at the red level', shift: '-translate-y-[4%]' },
+      ].map((s) => (
+        <div key={s.src} className={`relative h-full max-h-[92%] aspect-[804/1720] ${s.shift}`}>
+          <Image src={s.src} alt={s.alt} fill sizes="(min-width: 1024px) 18vw, 40vw" className="rounded-[1.4rem] object-contain" />
+        </div>
+      ))}
+      <div className="font-pixel pointer-events-none absolute inset-x-4 bottom-4 flex justify-between text-sm text-paper/70">
+        <span>LIVE DEMO · MERAPI</span>
+        <span>SIMULATED DATA</span>
+      </div>
+    </div>
+  )
+}
+
 export default function ProjectVisual({ slug }: { slug: string }) {
+  if (slug === 'cascade') return <CascadeVisual />
   if (slug === 'almaty-suborbital') return <SuborbitalVisual />
   if (slug === 'lyhackathon') return <HackathonVisual />
   if (slug === 'aua') {

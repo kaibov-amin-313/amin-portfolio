@@ -44,7 +44,11 @@ export type Project = {
   award?: string
   team?: string
   review?: Review
+  /** Real screenshots of the product, shown on the case page. */
+  screens?: Screen[]
 }
+
+export type Screen = { src: string; alt: string; caption: string; width: number; height: number; frame: 'phone' | 'wide' }
 
 export type Review = {
   id: string
@@ -111,8 +115,40 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    slug: 'almaty-suborbital',
+    slug: 'cascade',
     index: '02',
+    name: 'CASCADE',
+    pixelWord: 'ASH',
+    tagline: 'Early warning for volcanic eruptions, ash and lahars',
+    description:
+      'A prototype for the Early Warning brief of Almaty International Hackathon 2026, a 24-hour competition, focused on Merapi in Indonesia. Space finds where it is dangerous, ground stations confirm how dangerous, and the phone tells people what to do. Five parts: a server, a mobile app, a dispatcher dashboard, gas-station firmware and the LEDs of a physical model.',
+    points: [
+      'Ground signal: a rolling 60-second correlation between gas pairs (CO₂–SO₂, H₂–SO₂) — when one gas moves and its pair does not, the link is breaking — plus the CO₂/SO₂ ratio against each station’s own background; the flag needs at least two stations',
+      'Space signal: SO₂ within 50 km above twice the background; the map shows the real NASA GIBS OMPS SO₂ layer, decoded from tiles into Dobson units and recoloured',
+      'Levels on the aviation colour code: one flag is yellow, ground plus space is orange; red is only proposed by the server and must be confirmed by a human dispatcher',
+      'Lahar risk from three conditions, a 48-hour dangerous-rain window from weather data, and hand-mapped river valleys',
+      'One TypeScript engine runs on the server and inside the app, so the app keeps working offline — the live demo runs the whole system in the browser; Android and iOS builds via Capacitor with native alerts, vibration and GPS; RU / EN / ID',
+      'Stated limits: the probability model is logistic with hand-set weights and is not trained, no metrics are shown with fewer than 10 test events, station and satellite data in the demo are simulated, the ESP32 station firmware has not yet run on hardware',
+    ],
+    stack: ['React', 'TypeScript', 'Node.js', 'Leaflet', 'Three.js', 'Capacitor', 'Web Push', 'ESP32'],
+    links: [
+      { label: 'Live demo', href: 'https://cascade-early-warning.vercel.app' },
+      { label: 'Android APK', href: 'https://cascade-early-warning.vercel.app/CASCADE.apk' },
+    ],
+    meta: ['Early warning', 'Geohazards', 'IoT'],
+    year: '2026',
+    award: 'Almaty International Hackathon 2026 — 3rd place',
+    screens: [
+      { src: '/projects/cascade/stage.webp', alt: 'CASCADE web demo: pitch, phone app and demo console side by side', caption: 'The live demo as the jury saw it: pitch, phone, demo console with the 2:20 scenario', width: 2000, height: 1250, frame: 'wide' },
+      { src: '/projects/cascade/calm.webp', alt: 'CASCADE app, status screen at the green level', caption: 'Status — calm: gases move together, satellite normal', width: 804, height: 1720, frame: 'phone' },
+      { src: '/projects/cascade/alert.webp', alt: 'CASCADE alert screen at the red level with evacuation route', caption: 'Red, after the dispatcher confirmed: what, when, how reliable, what to do', width: 804, height: 1720, frame: 'phone' },
+      { src: '/projects/cascade/volcano.webp', alt: 'CASCADE volcano card for Merapi with 3D relief and gas readings', caption: 'Volcano card: 3D relief, GCI, CO₂/SO₂, satellite SO₂', width: 804, height: 1720, frame: 'phone' },
+      { src: '/projects/cascade/dashboard.webp', alt: 'CASCADE dispatcher dashboard with stations map, GCI chart and alert log', caption: 'Dispatcher dashboard (Russian UI): station network, GCI, alert log, aviation notice', width: 2000, height: 1250, frame: 'wide' },
+    ],
+  },
+  {
+    slug: 'almaty-suborbital',
+    index: '03',
     name: 'ALMATY HUB',
     pixelWord: 'ORBIT',
     tagline: 'Can Almaty become a hub for suborbital passenger flights?',
@@ -134,7 +170,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'bashir-co',
-    index: '03',
+    index: '04',
     name: 'BASHIR&CO',
     pixelWord: 'LUXURY',
     tagline: 'Cinematic website for a private luxury sourcing house',
@@ -153,7 +189,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'lyhackathon',
-    index: '04',
+    index: '05',
     name: 'LYHACKATHON',
     pixelWord: 'LY_',
     tagline: 'A school hackathon I initiated and run, with its own registration system',
@@ -216,7 +252,7 @@ export const AWARDS: Award[] = [
     id: 'aih-2026',
     rank: '3rd',
     title: 'Almaty International Hackathon 2026',
-    detail: 'Technology & Science track. 24-hour startup competition, Almaty International School, 5–6 December 2026.',
+    detail: 'Technology & Science track. 24-hour startup competition, Almaty International School, 5–6 December 2026. Project: CASCADE.',
     date: '06.12.2026',
   },
   {
@@ -429,7 +465,7 @@ export const PATH: { year: string; approx?: boolean; steps: PathStep[] }[] = [
         kind: 'Hackathon',
         title: 'Almaty International Hackathon 2026 — 3rd place',
         org: 'Almaty International School',
-        detail: 'Technology & Science track, a 24-hour startup competition.',
+        detail: 'Technology & Science track, a 24-hour startup competition. Project: CASCADE, volcanic early warning.',
       },
     ],
   },
