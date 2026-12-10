@@ -151,6 +151,27 @@ export const PROJECTS: Project[] = [
     meta: ['Luxury', 'Editorial', 'Motion'],
     year: '2026',
   },
+  {
+    slug: 'lyhackathon',
+    index: '04',
+    name: 'LYHACKATHON',
+    pixelWord: 'LY_',
+    tagline: 'A school hackathon I initiated and run, with its own registration system',
+    description:
+      'LyHackathon is the hackathon of Lyceum No. 166 in Almaty for students in grades 7–11: teams of 2–4 get one brief, build a working prototype in four days and defend it before a jury. I initiated and coordinate it, and built the site where teams register and organisers manage applications.',
+    points: [
+      'Four days, 20–25 December 2026: brief at 10:00 on the 20th, repository checkpoint, deadline, 8 finalists, an 8-minute final pitch',
+      'Registration flow: form → serverless API → Postgres (Neon), copied to a Google Sheet in the background; failed copies are retried by the next application, a button in the admin panel and a daily cron',
+      'Organiser panel: teams, search, CSV export, sheet-sync status, deletion — behind a signed 12-hour session (HMAC) with a pause after 10 wrong passwords',
+      'The data belongs to minors, so it is treated that way: parental consent required, parameterised SQL, escaped output, formula-injection guard in CSV, 10 KB body limit, rate limit per address, strict CSP, admin pages noindex and no-store',
+      'Bilingual site (RU / EN) with a WebGL2 voxel logo, GSAP scroll choreography and Lottie on mobile',
+    ],
+    stack: ['React', 'Vite', 'Node.js', 'Vercel Functions', 'PostgreSQL', 'Neon', 'Google Apps Script', 'WebGL2', 'GSAP'],
+    links: [{ label: 'Live site', href: 'https://lyhackathon.vercel.app' }],
+    meta: ['Organising', 'Education', 'Full-stack'],
+    year: '2026',
+    team: 'Initiator and coordinator · co-organised with Georgy Lakhonin · Lyceum No. 166',
+  },
 ]
 
 export type Award = {
@@ -190,6 +211,13 @@ export const AWARDS: Award[] = [
     detail:
       'V School-Student Scientific & Technical Conference "Artificial Intelligence – Physics – Mathematics – Chemistry – Technics and Technology," organized by Teniz. With Osman Malsagov. Almaty.',
     date: '11.03.2026',
+  },
+  {
+    id: 'aih-2026',
+    rank: '3rd',
+    title: 'Almaty International Hackathon 2026',
+    detail: 'Technology & Science track. 24-hour startup competition, Almaty International School, 5–6 December 2026.',
+    date: '06.12.2026',
   },
   {
     id: 'robotics-for-good-2025',
@@ -390,6 +418,18 @@ export const PATH: { year: string; approx?: boolean; steps: PathStep[] }[] = [
         title: 'TechVision Hackathon — 1st place with AUA',
         org: 'Nazarbayev University, Astana',
         detail: 'Hyperlocal air-quality platform with its own sensor station; later reviewed and recommended for defence.',
+      },
+      {
+        kind: 'Milestone',
+        title: 'LyHackathon — organising my school’s hackathon',
+        org: 'Lyceum No. 166, Almaty',
+        detail: 'Initiated and coordinate a four-day hackathon for grades 7–11, and built its registration system.',
+      },
+      {
+        kind: 'Hackathon',
+        title: 'Almaty International Hackathon 2026 — 3rd place',
+        org: 'Almaty International School',
+        detail: 'Technology & Science track, a 24-hour startup competition.',
       },
     ],
   },

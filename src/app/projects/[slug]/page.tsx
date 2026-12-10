@@ -37,7 +37,7 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
                 {p.index}
               </span>
             </div>
-            <h1 className="mt-10 text-[19vw] md:text-[15vw]">
+            <h1 className={`mt-10 ${p.name.length > 10 ? 'text-[12vw] md:text-[10.5vw]' : 'text-[19vw] md:text-[15vw]'}`}>
               <span data-reveal="lines" className="display block">
                 {p.name}
               </span>
