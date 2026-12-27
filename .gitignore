@@ -31,3 +31,7 @@ next-env.d.ts
 .vercel
 .claude/
 .venv-scan/
+
+# Built by scripts/build-story.mjs
+public/index.html
+public/story/

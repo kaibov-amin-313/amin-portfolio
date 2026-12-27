@@ -1,0 +1,10 @@
+// Files behind the page. Their URLs get a content hash in scripts/build-story.mjs.
+const FACE=asset('img/face.webp'),PHOTO=asset('img/photo.webp')
+// The portrait as a one-bit engraving, for wide and tall screens: every white pixel is one point of the cloud
+const PORT=[asset('img/portrait-wide.webp'),asset('img/portrait-tall.webp')]
+// Screen recordings of the live sites and their first frames
+const CLIPS={'aua':asset('clip/aua.mp4'),'stage':asset('clip/stage.mp4'),'hub':asset('clip/hub.mp4'),'bashir':asset('clip/bashir.mp4'),'ly':asset('clip/ly.mp4')}
+const IMG={'aua':asset('img/aua-clip.webp'),'stage':asset('img/stage-clip.webp'),'hub':asset('img/hub-clip.webp'),'bashir':asset('img/bashir-clip.webp'),'ly':asset('img/ly-clip.webp')}
+const CERT={'aih':asset('cert/aih.webp'),'aubakirov':asset('cert/aubakirov.webp'),'future':asset('cert/future.webp'),'man':asset('cert/man.webp'),'teniz':asset('cert/teniz.webp'),'thanks':asset('cert/thanks.webp'),'tv':asset('cert/tv.webp'),'zertte':asset('cert/zertte.webp')}
+// The guide, recorded once with the open Kokoro-82M model (voice af_bella). s = chapter line, a and b = answers
+const VOICE={'a-1':asset('voice/a-1.m4a'),'a0':asset('voice/a0.m4a'),'a1':asset('voice/a1.m4a'),'a10':asset('voice/a10.m4a'),'a11':asset('voice/a11.m4a'),'a12':asset('voice/a12.m4a'),'a13':asset('voice/a13.m4a'),'a14':asset('voice/a14.m4a'),'a2':asset('voice/a2.m4a'),'a3':asset('voice/a3.m4a'),'a4':asset('voice/a4.m4a'),'a5':asset('voice/a5.m4a'),'a6':asset('voice/a6.m4a'),'a7':asset('voice/a7.m4a'),'a8':asset('voice/a8.m4a'),'a9':asset('voice/a9.m4a'),'b0':asset('voice/b0.m4a'),'b1':asset('voice/b1.m4a'),'b2':asset('voice/b2.m4a'),'b3':asset('voice/b3.m4a'),'b4':asset('voice/b4.m4a'),'b5':asset('voice/b5.m4a'),'s0':asset('voice/s0.m4a'),'s1':asset('voice/s1.m4a'),'s10':asset('voice/s10.m4a'),'s11':asset('voice/s11.m4a'),'s2':asset('voice/s2.m4a'),'s3':asset('voice/s3.m4a'),'s4':asset('voice/s4.m4a'),'s5':asset('voice/s5.m4a'),'s6':asset('voice/s6.m4a'),'s7':asset('voice/s7.m4a'),'s8':asset('voice/s8.m4a'),'s9':asset('voice/s9.m4a')}

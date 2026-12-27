@@ -1,0 +1,2 @@
+// Chrome alphabet, drawn for this page. Two lightings of each letter; the page fades between them.
+const GLY={"cs": "AMINKBOV31@GL.C", "ad": {"A": 0.6367, "M": 0.7344, "I": 0.1484, "N": 0.5684, "K": 0.5488, "B": 0.5, "O": 0.7148, "V": 0.6367, "3": 0.4707, "1": 0.3047, "@": 0.793, "G": 0.6953, "L": 0.4805, ".": 0.1484, "C": 0.6602}, "img": [asset('img/letters-a.webp'), asset('img/letters-b.webp')]}

@@ -1,56 +1,33 @@
-# Amin Kaibov — Portfolio
+# Amin Kaibov, portfolio
 
-Next.js (App Router) + TypeScript + Tailwind CSS v4 + GSAP (ScrollTrigger, SplitText) + Lenis.
+The home page is one scroll through the years: point clouds in WebGL2, a chrome guide that answers questions, project
+pages and a one-page overview. It is plain JavaScript with no runtime dependencies. Next.js serves it, sets the security
+headers, redirects old links and renders the 404 page.
 
 ## Run
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
+npm run dev      # http://localhost:3000, rerun `npm run story` after editing src/story
 npm run build && npm start
 npm run lint     # oxlint + tsc
 ```
 
-Deploys to Vercel as a Next.js app (`vercel.json` pins the framework preset).
-
-## Hero clip → scroll frames
-
-The hero is a frame sequence drawn on a canvas and scrubbed by scroll. To use a new clip:
-
-```bash
-npm run frames -- media/your-clip.mp4            # landscape 1280w + portrait 9:16 crop, source fps
-npm run frames -- media/your-clip.mp4 --fps=30
-```
-
-This rewrites `public/frames/{landscape,portrait}/` and `src/lib/frames.ts`. Aim for 80–150 frames; the
-captions in `HERO_CHAPTERS` (`src/content.ts`) appear at roughly the first, middle and last third of the
-clip. Every 4th frame gates the preloader; the rest stream in afterwards.
-
-## Award certificates
-
-Put files in `media/certificates/`, named after the award's `id` in `src/content.ts`, then run
-`npm run certificates` (the first time, `npm run scan:setup` installs the scanner's Python env):
-
-- `techvision-2026.jpg` / `.heic` / `.png` — a photo of a certificate. It is straightened, cropped to the
-  sheet (snapped to A4 when close), shadows and colour cast are removed and the paper goes white, then it is
-  saved as a web preview and an A4 PDF.
-- `techvision-2026-2.jpg` — another page for the same award.
-- `techvision-2026.pdf` — an existing PDF, copied as is.
-- `techvision-2026-photo.jpg` — shown as a plain photo (e.g. the ceremony), no scanning.
-
-If the sheet's outline is detected wrongly, give its four corners (photo pixels) in
-`media/certificates/corners.json`: `{ "techvision-2026.jpg": [[x, y], [x, y], [x, y], [x, y]] }`.
-
 ## Structure
 
-- `src/content.ts` — all copy: projects, awards, security notes, about, links.
-- `src/app/page.tsx` — home: preloader, hero, manifesto, work, awards, security, about, contact.
-- `src/app/projects/[slug]/page.tsx` — case-study pages.
-- `src/components/Hero.tsx` — canvas frame scrubbing + scroll choreography.
-- `src/lib/useReveals.ts` — `data-reveal="lines | fade | rule | scrub"` scroll reveals.
-- `src/proxy.ts` — per-request CSP nonce; other security headers live in `next.config.ts`.
+- `src/story/chapters.js`: the chapters, the guide's lines and its short answers.
+- `src/story/facts.js`: case pages, prizes, courses, skills. Facts are repeated in both files, so change them together.
+- `src/story/body.html`, `style.css`, `main.js`: markup, styles, scrolling, dialogs, the assistant.
+- `src/story/scenes.js`, `engine.js`: the point clouds and how they are drawn. `worker.js` computes them on a second thread.
+- `src/story/metal.js`, `buddy.js`, `letters.js`, `carousel.js`: the metal slab, the guide, the chrome letters, the project reel.
+- `src/story/assets/`: recordings, certificates, voice clips, fonts. Reference a file as `asset('dir/name')`.
+- `scripts/build-story.mjs`: joins it all into `public/index.html` and `public/story/` with hashed names.
+- `next.config.ts`: headers, the strict policy of the home page, redirects from the previous version.
 
 ## Notes
 
-- Fonts are self-hosted (Inter via `next/font`, basis33 from `src/fonts`, MIT) — no third-party requests.
-- `prefers-reduced-motion` disables smooth scroll, the pinned hero and all reveals.
+- Inline scripts and inline styles are blocked by the home page's policy. Set styles from JavaScript (`element.style`).
+- The guide's voice was recorded with Kokoro-82M (voice af_bella). If a spoken line changes, its clip in
+  `src/story/assets/voice/` must be recorded again.
+- basis33 is under the MIT licence, Inter under the SIL Open Font License.
+- `prefers-reduced-motion` turns off smooth scrolling, the intro and moving scenes.
