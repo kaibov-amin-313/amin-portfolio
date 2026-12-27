@@ -1,134 +1,54 @@
-@import 'tailwindcss';
-@import 'lenis/dist/lenis.css';
-
-@theme {
-  --color-ink: #050505;
-  --color-paper: #ecebe6;
-  --color-dim: #8a8a85;
-  --color-line: rgb(236 235 230 / 0.14);
-  --color-signal: #ff4d2e;
-
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-pixel: var(--font-basis33), ui-monospace, monospace;
-
-  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+@font-face {
+  font-family: Inter;
+  src: url('../story/assets/font/inter.woff2') format('woff2');
+  font-weight: 100 900;
 }
 
-@layer base {
-  html {
-    background: var(--color-ink);
-    color: var(--color-paper);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  html.is-loading,
-  html.is-loading body {
-    overflow: hidden;
-  }
-
-  ::selection {
-    background: var(--color-signal);
-    color: var(--color-ink);
-  }
-
-  :focus-visible {
-    outline: 1px solid var(--color-signal);
-    outline-offset: 4px;
-  }
+body {
+  margin: 0;
+  background: #070707;
+  color: #ecebe6;
+  font: 400 18px/1.5 Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-@utility font-pixel {
-  font-family: var(--font-pixel);
-  font-weight: 400;
-  letter-spacing: 0.02em;
+.lost {
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
-/* Giant display type: tight, uppercase, optically kerned. */
-@utility display {
+.lost h1 {
+  margin: 24px 0 8px;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: -0.055em;
-  line-height: 0.84;
+  font-size: clamp(40px, 6vw, 80px);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
 }
 
-@utility label {
-  font-family: var(--font-pixel);
-  font-size: 0.95rem;
-  line-height: 1;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-dim);
+.lost p {
+  margin: 0 0 28px;
+  color: #a5a5a0;
 }
 
-@utility gutter {
-  padding-inline: clamp(1.25rem, 3.2vw, 3.5rem);
+.lost a {
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #ecebe6;
+  color: #0a0a0a;
+  text-decoration: none;
 }
 
-/* Hide reveal targets from the first paint so server-rendered text doesn't flash before the
-   scripts hide it and animate it back in. Only when scripts run and motion is allowed. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  [data-reveal='fade'],
-  [data-reveal='lines'] {
-    visibility: hidden;
-  }
-  [data-reveal='rule'] {
-    transform: scaleX(0);
-    transform-origin: left;
-  }
+.lost a:hover {
+  background: #fff;
 }
 
-/* Lines produced by SplitText get a mask so they can rise from below. */
-.line-mask {
-  overflow: clip;
-  padding-bottom: 0.06em;
-  margin-bottom: -0.06em;
-}
-
-/* Film grain over everything: a static 256px noise tile. Safari rasterises SVG filters on the CPU
-   and re-composites animated full-screen layers every frame, so the grain neither moves nor filters. */
-.grain::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.06;
-  background: url('/noise.png') repeat;
-  background-size: 128px;
-}
-
-html.bw {
-  --color-signal: #b9b8b3;
-}
-
-html.bw [data-project-visual] {
-  filter: grayscale(1);
-}
-
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
-.marquee {
-  animation: marquee 40s linear infinite;
-}
-
-@media (hover: none) {
-  .cursor-only { display: none !important; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
-  }
+.lost a:focus-visible {
+  outline: 2px solid #ff4d2e;
+  outline-offset: 4px;
 }
