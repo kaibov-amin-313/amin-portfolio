@@ -21,9 +21,9 @@ stage:{role:'Founder. I built all five parts: server, app, dashboard, firmware a
  how:['Ground signal: a rolling 60-second correlation between gas pairs. When one gas moves and its pair does not, the link is breaking','Space signal: SO₂ within 50 km above twice the background, on the real NASA GIBS layer','Levels follow the aviation colour code. Red is only proposed by the server and must be confirmed by a person','Lahar risk from three conditions and a 48-hour rain window','One TypeScript engine on the server and in the app, so the app works offline'],
  lim:['The probability model uses weights set by hand. It is not trained.','Station and satellite data in the demo are simulated.','The ESP32 firmware has not yet run on hardware.'],
  src:['Android app (APK)','https://cascade-early-warning.vercel.app/CASCADE.apk']},
-ly:{role:'Initiator and coordinator. Co-organised with Georgy Lakhonin',
- why:'One brief, four days for a working prototype, and a jury to defend it to: that was LyHackathon at Lyceum No. 166 in Almaty. I started it, coordinated it, and built the site where teams registered and organisers managed applications.',
- num:[['4 days','from brief to final'],['7–11','school grades'],['2–4','people in a team'],['8 min','final pitch']],
+ly:{role:'Initiator and lead organiser. Started together with Georgy Lakhonin',
+ why:'One brief, four days for a working prototype, and a jury to defend it to: that was LyHackathon at Lyceum No. 166 in Almaty. It brought together 78 students in 20 teams, from every grade from 7 to 11. I led the preparation, wrote the regulations, the task and the judging criteria, and built the site where teams registered.',
+ num:[['78','students'],['20','teams'],['7–11','school grades'],['4 days','from brief to final']],
  how:['Registration goes to Postgres and is copied to a Google Sheet. Failed copies are retried automatically','Organiser panel with search, export and sync status, behind a signed 12-hour session','Built for minors’ data: parental consent, parameterised SQL, rate limits, strict CSP, private pages kept out of search','Bilingual site, RU and EN, with a WebGL2 voxel logo']}}
 const REVIEW={q:'For a school project, this is a high level of independence.',v:'Recommended for defence',by:'V. F. Grishchenko, Cand. Sc. (Phys.–Math.)',r:'Head of the Space Systems Reliability Laboratory, Institute of the Ionosphere. Vice-President of the Small Academy of Sciences of Kazakhstan. 2026.'}
 // place, title, detail, date, certificate image, what the certificate says in English
