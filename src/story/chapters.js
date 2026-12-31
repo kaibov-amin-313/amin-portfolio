@@ -1,4 +1,4 @@
-const EMAIL='kaibovamin313@gmail.com',GH='https://github.com/kaibov-amin-313',LI='https://www.linkedin.com/in/amin-k-055866458'
+const EMAIL='kaibovamin313@gmail.com',GH='https://github.com/kaibov-amin-313',LI='https://www.linkedin.com/in/kaibov-amin'
 // What the guide says, one line per chapter
 const SAY=['Oh! Hi! I am Amin’s guide. Amin builds systems that warn people in time. Scroll, and I will walk you through the years.',
 'It began in 2019, with a chatbot for a Mars station. Then came games, Python and design.',
